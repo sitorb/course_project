@@ -1,0 +1,108 @@
+TABLE_NAME,ORDINAL_POSITION,COLUMN_NAME,DATA_TYPE,IS_NULLABLE,DESCRIPTION
+AggTaxiHourlyProfile,1,year,int,YES,Calendar year
+AggTaxiHourlyProfile,2,pickup_hour,int,YES,Hour of pickup
+AggTaxiHourlyProfile,3,is_weekend,bit,YES,Weekend flag
+AggTaxiHourlyProfile,4,borough,varchar,YES,Borough name
+AggTaxiHourlyProfile,5,trips,bigint,YES,Trips excluding adjustments
+AggTaxiHourlyProfile,6,avg_total_usd,float,YES,"Average total amount, USD"
+AggTaxiHourlyProfile,7,n_days,bigint,YES,Number of days in the group
+AggTaxiHourlyProfile,8,avg_trips_per_day,float,YES,Average trips per day
+DimDate,1,date_key,int,NO,Date key joining to DimDate
+DimDate,2,full_date,date,YES,Calendar date
+DimDate,3,year,int,YES,Calendar year
+DimDate,4,quarter,int,YES,Calendar quarter
+DimDate,5,month,int,YES,Calendar month number
+DimDate,6,month_name,varchar,YES,Month name
+DimDate,7,day,int,YES,Day of month
+DimDate,8,day_name,varchar,YES,Weekday name
+DimDate,9,is_weekend,bit,YES,Weekend flag
+DimFX,1,date_key,int,NO,Date key joining to DimDate
+DimFX,2,usd_per_eur,decimal,YES,US dollars per 1 euro (ECB)
+DimFX,3,rate_source_date,date,YES,Date of the ECB rate used
+DimFX,4,is_carried_forward,bit,YES,True when an earlier rate is carried forward
+DimGDP,1,country_code,varchar,NO,Country code
+DimGDP,2,country,varchar,YES,Country name
+DimGDP,3,year,int,NO,Calendar year
+DimGDP,4,indicator_code,varchar,YES,World Bank indicator code
+DimGDP,5,indicator_name,varchar,YES,World Bank indicator name
+DimGDP,6,gdp_usd,float,YES,US GDP in current US dollars
+DimZone,1,zone_key,int,NO,Taxi zone key
+DimZone,2,borough,varchar,YES,Borough name
+DimZone,3,zone_name,varchar,YES,Taxi zone name
+DimZone,4,service_zone,varchar,YES,TLC service zone
+DimZone,5,is_nyc_borough,bit,YES,"False for EWR, Unknown and N/A"
+FactAirQualityDaily,1,date_key,int,NO,Date key joining to DimDate
+FactAirQualityDaily,2,sensor_id,int,NO,OpenAQ sensor ID
+FactAirQualityDaily,3,location_id,int,YES,OpenAQ location ID
+FactAirQualityDaily,4,station_name,varchar,YES,Air quality station
+FactAirQualityDaily,5,borough,varchar,YES,Borough name
+FactAirQualityDaily,6,parameter,varchar,YES,Pollutant (pm25 or o3)
+FactAirQualityDaily,7,units,varchar,YES,Measurement units
+FactAirQualityDaily,8,daily_avg,float,YES,Daily average reading
+FactAirQualityDaily,9,min_value,float,YES,Daily minimum reading
+FactAirQualityDaily,10,max_value,float,YES,Daily maximum reading
+FactAirQualityDaily,11,percent_complete,float,YES,Percent of expected hours reported
+FactAirQualityDaily,12,is_low_coverage,bit,YES,True when under 75% of expected hours are reported
+FactTaxiDaily,1,date_key,int,NO,Date key joining to DimDate
+FactTaxiDaily,2,pickup_zone_key,int,NO,Pickup zone key joining to DimZone
+FactTaxiDaily,3,trip_count,bigint,YES,"All trip rows, including adjustments"
+FactTaxiDaily,4,sum_fare_amount,float,YES,"Sum of metered fare, USD"
+FactTaxiDaily,5,sum_total_amount,float,YES,"Sum of total amount, USD"
+FactTaxiDaily,6,sum_tip_amount,float,YES,"Sum of tips, USD"
+FactTaxiDaily,7,sum_trip_distance_mi,float,YES,"Sum of trip distance, miles"
+FactTaxiDaily,8,adjustment_trip_count,bigint,YES,Adjustment (negative-fare) rows
+FactTaxiDaily,9,sum_adjustment_total_amount,float,YES,"Sum of total amount on adjustment rows, USD"
+vw_AirQualityMonthly,1,year,int,YES,Calendar year
+vw_AirQualityMonthly,2,month,int,YES,Calendar month number
+vw_AirQualityMonthly,3,month_start,date,YES,First day of the month
+vw_AirQualityMonthly,4,station_name,varchar,YES,Air quality station
+vw_AirQualityMonthly,5,borough,varchar,YES,Borough name
+vw_AirQualityMonthly,6,parameter,varchar,YES,Pollutant (pm25 or o3)
+vw_AirQualityMonthly,7,units,varchar,YES,Measurement units
+vw_AirQualityMonthly,8,avg_daily_avg,float,YES,Mean of daily averages on days with at least 75% coverage
+vw_AirQualityMonthly,9,days_used,int,YES,Days with at least 75% coverage
+vw_AirQualityMonthly,10,days_reported,int,YES,Days reported in the month
+vw_AirQualityMonthly,11,max_reading_of_month,float,YES,Highest reading in the month
+vw_MonthlyMobilityEconomy,1,year,int,YES,Calendar year
+vw_MonthlyMobilityEconomy,2,month,int,YES,Calendar month number
+vw_MonthlyMobilityEconomy,3,month_start,date,YES,First day of the month
+vw_MonthlyMobilityEconomy,4,trips,bigint,YES,Trips excluding adjustments
+vw_MonthlyMobilityEconomy,5,avg_fare_usd,float,YES,"Average metered fare, USD"
+vw_MonthlyMobilityEconomy,6,revenue_usd,float,YES,"Total amount excluding adjustments, USD"
+vw_MonthlyMobilityEconomy,7,revenue_eur,float,YES,Revenue converted to EUR (USD / usd_per_eur)
+vw_MonthlyMobilityEconomy,8,avg_revenue_per_trip_usd,float,YES,"Average revenue per trip, USD"
+vw_MonthlyMobilityEconomy,9,avg_revenue_per_trip_eur,float,YES,"Average revenue per trip, EUR"
+vw_MonthlyMobilityEconomy,10,effective_usd_per_eur,float,YES,Monthly effective USD-per-EUR rate
+vw_TaxiDailyEUR,1,date_key,int,NO,Date key joining to DimDate
+vw_TaxiDailyEUR,2,full_date,date,YES,Calendar date
+vw_TaxiDailyEUR,3,pickup_zone_key,int,NO,Pickup zone key joining to DimZone
+vw_TaxiDailyEUR,4,borough,varchar,YES,Borough name
+vw_TaxiDailyEUR,5,zone_name,varchar,YES,Taxi zone name
+vw_TaxiDailyEUR,6,trip_count,bigint,YES,"All trip rows, including adjustments"
+vw_TaxiDailyEUR,7,total_usd,float,YES,"Total amount, USD"
+vw_TaxiDailyEUR,8,usd_per_eur,decimal,YES,US dollars per 1 euro (ECB)
+vw_TaxiDailyEUR,9,total_eur,decimal,YES,"Total amount, EUR"
+vw_TaxiVsGdpYearly,1,year,int,YES,Calendar year
+vw_TaxiVsGdpYearly,2,trips,bigint,YES,Yearly trips
+vw_TaxiVsGdpYearly,3,taxi_total_usd,float,YES,"Yearly taxi total amount, USD"
+vw_TaxiVsGdpYearly,4,gdp_usd,float,YES,US GDP in current US dollars
+vw_TaxiVsPm25Daily,1,full_date,date,YES,Calendar date
+vw_TaxiVsPm25Daily,2,borough,varchar,YES,Borough name
+vw_TaxiVsPm25Daily,3,trips,bigint,YES,"Daily trips by borough, excluding adjustments"
+vw_TaxiVsPm25Daily,4,station_name,varchar,YES,Air quality station
+vw_TaxiVsPm25Daily,5,pm25_ugm3,float,YES,"Daily PM2.5 average, micrograms per cubic metre"
+vw_TaxiVsPm25Daily,6,percent_complete,float,YES,Percent of expected hours reported
+vw_TaxiVsPm25Daily,7,is_low_coverage,bit,YES,True when under 75% of expected hours are reported
+vw_TopZonesYearly,1,year,int,YES,Calendar year
+vw_TopZonesYearly,2,zone_key,int,NO,Taxi zone key
+vw_TopZonesYearly,3,zone_name,varchar,YES,Taxi zone name
+vw_TopZonesYearly,4,borough,varchar,YES,Borough name
+vw_TopZonesYearly,5,trips,bigint,YES,Yearly trips by pickup zone
+vw_YearlySummary,1,year,int,YES,Calendar year
+vw_YearlySummary,2,trips,bigint,YES,Trips excluding adjustments
+vw_YearlySummary,3,revenue_usd,float,YES,"Total amount excluding adjustments, USD"
+vw_YearlySummary,4,gdp_usd,float,YES,US GDP in current US dollars
+vw_YearlySummary,5,avg_pm25_ccny,float,YES,Yearly PM2.5 average at CCNY
+vw_YearlySummary,6,days_pm25_ccny,int,YES,Qualifying PM2.5 days at CCNY
+vw_YearlySummary,7,avg_pm25_queens,float,YES,Yearly PM2.5 average at Queens
+vw_YearlySummary,8,days_pm25_queens,int,YES,Qualifying PM2.5 days at Queens
